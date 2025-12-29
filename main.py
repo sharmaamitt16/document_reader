@@ -5,10 +5,12 @@ from chunking.text_splitter import chunk_text
 from config.settings import BASE_DIR, MAX_PREVIEW_CHARS, CHUNK_SIZE, CHUNK_OVERLAP
 import argparse
 from pathlib import Path
+from logging_config.logger import logger
 
 
 def process_document(file_path: str, show_chunks: bool = False):
     """Process a single document and optionally display chunks."""
+    logger.info("Document processing started for: %s", file_path)
     path = Path(file_path)
 
     try:
@@ -44,6 +46,7 @@ def process_document(file_path: str, show_chunks: bool = False):
     except Exception as e:
         print(f"Unexpected error processing {file_path}: {e}")
 
+    logger.info("Document processing completed for: %s", file_path)
 
 def main():
     parser = argparse.ArgumentParser(description='Process documents (PDF/DOCX)')
